@@ -1,5 +1,11 @@
 .env
 .git
+.gitignore
 .venv
 __pycache__
-*.pyc
+*.pyc   
+Dockerfile
+.dockerignore
+docker-compose*.yml
+docs/
+README.md

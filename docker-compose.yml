@@ -1,7 +1,10 @@
 services:
-  web:
+  app:
     build: .
-    ports:
-      - "5000:5000"
-    env_file: .env
     restart: unless-stopped
+    ports:
+      - "127.0.0.1:5000:5000"
+    
+    
+    DATABASE_URL: ${DATABASE_URL:?Define DATABASE_URL (conexión a RDS) en .env}
+    SECRET_KEY: ${SECRET_KEY:?Define SECRET_KEY en .env}
