@@ -9,6 +9,18 @@
     <a class="boton" href="{{ url_for('nuevo') }}">Añadir libro</a>
 </div>
 
+{% set total = libros | length %}
+{% if q %}
+<p class="resumen">
+    {{ total }} {{ "libro encontrado" if total == 1 else "libros encontrados" }} para «{{ q }}»
+</p>
+{% else %}
+{% set prestados = libros | selectattr("prestado") | list | length %}
+<p class="resumen">
+    {{ total }} {{ "libro" if total == 1 else "libros" }} · {{ prestados }} {{ "prestado" if prestados == 1 else "prestados" }}
+</p>
+{% endif %}
+
 {% if libros %}
 <table>
     <thead>
